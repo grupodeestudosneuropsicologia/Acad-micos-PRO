@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Benefícios Acadêmicos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Soft Neutrals with Blue/Lilac Accents -->
+    <!-- Application Structure Plan: A multi-stage dashboard. The structure is now divided into "Etapa 1 (Immediate Access)" and "Etapa 2 (Pending Verification)" to guide users through a phased activation process, directly addressing the project's presentation flow. The data visualization was changed to a bar chart to clearly differentiate between "current" and "potential" savings. A new static section was added to explain how to self-host the application, making the project fully self-contained and deliverable. -->
+    <!-- Visualization & Content Choices: Report Info: Phased benefit access -> Goal: Guide User -> Method: Thematic Sections -> Interaction: Scroll-based progression -> Justification: Creates a clear, step-by-step user journey. | Report Info: Current vs. Potential Savings -> Goal: Compare -> Method: Bar Chart -> Interaction: Hover for tooltips -> Justification: A bar chart is superior to a donut for comparing the distinct totals of two different categories. Library: Chart.js (Canvas). | Report Info: Contact Channels & Sharing -> Goal: Access/Inform -> Method: QR Codes + Textual Guide -> Interaction: Scan/Read -> Justification: Provides multiple access points (scan/click) for contacts and delivers a functional, value-add guide for project deployment. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f8f7ff;
+        }
+        h1, h2, h3, h4, .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 250px; 
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+               height: 350px;
+            }
+        }
+        .benefit-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-40">
+        <div class="container mx-auto px-4 py-3 flex justify-center items-center">
+            <div class="text-center">
+                <h2 class="font-montserrat font-bold text-indigo-700 text-lg sm:text-xl">Grupo de Estudos de Neuropsicologia</h2>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="text-center py-20 px-4 bg-white">
+            <div class="container mx-auto">
+                <h1 class="text-4xl md:text-6xl font-extrabold font-montserrat text-gray-800 mb-4">Você está aqui porque merece</h1>
+                <h1 class="text-4xl md:text-6xl font-extrabold font-montserrat text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600 mb-6">mais do que o básico.</h1>
+                <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-8">
+                    Este é o seu guia completo para acessar o ecossistema de ferramentas de elite que esperam por você. Vamos desbloquear os "códigos secretos" para que você tenha um arsenal profissional à sua disposição.
+                </p>
+                <a href="#benefits" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-full hover:bg-indigo-700 transition duration-300">Comece a Transformação</a>
+            </div>
+        </section>
+
+        <section id="benefits" class="py-20 px-4">
+            <div class="container mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold font-montserrat">Etapa 1: Acesso Imediato</h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Estes benefícios podem ser ativados agora mesmo, usando apenas seu e-mail acadêmico.</p>
+                </div>
+                <div id="benefits-grid-1" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </div>
+                
+                <div class="text-center mt-20 mb-12 pt-10 border-t border-gray-200">
+                    <h2 class="text-3xl md:text-4xl font-bold font-montserrat">Etapa 2: Acesso Pós-Verificação</h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl mx-auto">Estes são os tesouros que exigem uma verificação de estudante. O passo a passo detalhado será transmitido em nosso próximo encontro.</p>
+                     <div class="mt-4 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 max-w-2xl mx-auto text-left">
+                        <p class="font-bold">Atenção:</p>
+                        <p>Os links já estão disponíveis para exploração, mas as orientações completas para garantir a aprovação serão nosso foco na reunião seguinte.</p>
+                    </div>
+                </div>
+                <div id="benefits-grid-2" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </div>
+            </div>
+        </section>
+        
+        <section id="savings" class="py-20 px-4 bg-white">
+            <div class="container mx-auto text-center">
+                 <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-4">O Poder da Economia: Real vs. Potencial</h2>
+                 <p class="text-gray-600 mt-2 max-w-3xl mx-auto mb-8">Separamos os valores para você ter clareza: o que você já pode economizar hoje e o potencial de economia que vamos desbloquear juntos em breve.</p>
+                 <p class="text-xs text-gray-500 max-w-3xl mx-auto italic">Aviso: Os valores de economia são estimativas baseadas em preços médios de mercado e podem sofrer alterações a critério das empresas fornecedoras.</p>
+                <div class="flex flex-col lg:flex-row items-center justify-center gap-8 mt-8">
+                    <div class="w-full lg:w-2/3 flex justify-center items-center flex-col">
+                        <div class="chart-container">
+                            <canvas id="savingsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/3 text-left">
+                        <div id="savings-list-immediate" class="bg-gray-50 rounded-lg p-6 mb-6">
+                             <h3 class="font-montserrat font-bold text-xl mb-3">Uso Imediato</h3>
+                             <ul class="space-y-2 text-gray-700"></ul>
+                        </div>
+                        <div id="savings-list-future" class="bg-gray-50 rounded-lg p-6">
+                            <h3 class="font-montserrat font-bold text-xl mb-3">Potencial Futuro</h3>
+                             <ul class="space-y-2 text-gray-700"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="final" class="py-20 px-4 text-center">
+             <div class="container mx-auto">
+                <h1 class="text-5xl md:text-7xl font-extrabold font-montserrat text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600 mb-6">Agora você tem o poder.</h1>
+                <p class="max-w-3xl mx-auto text-lg text-gray-600 mb-8">
+                   Compartilhe com seus colegas. Ensine quem ainda não sabe. Transforme a comunidade acadêmica. O conhecimento é para ser dividido.
+                </p>
+            </div>
+        </section>
+        
+        <section id="disclaimer" class="py-20 px-4 bg-gray-100">
+            <div class="container mx-auto text-left max-w-4xl">
+                <h2 class="text-2xl md:text-3xl font-bold font-montserrat mb-4 text-center text-gray-700">Aviso Importante Sobre os Benefícios</h2>
+                <div class="bg-white border-l-4 border-yellow-500 text-yellow-800 p-6 rounded-r-lg shadow-md">
+                    <p class="font-semibold mb-2">Este guia tem um caráter de apoio informativo.</p>
+                    <p class="text-sm">A permanência, as características e as regras de cada benefício são de total responsabilidade das empresas que os oferecem. As ofertas podem ser modificadas ou descontinuadas a qualquer momento, sem aviso prévio. Fica a cargo de cada estudante verificar a validade atual dos tutoriais e das vantagens aqui apresentadas antes de utilizá-los.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="hosting-guide" class="py-20 px-4 bg-gray-800 text-white">
+            <div class="container mx-auto text-left max-w-4xl">
+                 <h2 class="text-3xl md:text-4xl font-bold font-montserrat mb-4 text-center">Como Publiquei Este Guia Online (Grátis)</h2>
+                 <p class="text-gray-300 mt-2 max-w-3xl mx-auto mb-12 text-center">Este site foi criado com a ajuda de uma IA (Gemini) e publicado gratuitamente com o GitHub Pages. Você também pode fazer isso! Siga o passo a passo e crie seu próprio portfólio online.</p>
+                
+                <div class="space-y-8">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col md:flex-row items-start gap-6">
+                        <div class="flex-shrink-0 flex flex-col items-center">
+                            <div class="bg-indigo-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">1</div>
+                            <div class="w-px h-16 bg-gray-600 mt-2"></div>
+                        </div>
+                        <div>
+                            <h3 class="font-montserrat font-bold text-2xl mb-2">Peça para a IA Criar seu Site</h3>
+                            <p class="text-gray-300 mb-4">Use o Gemini (ou outra IA) para gerar o código base do seu site. Um bom comando inicial é a chave para um bom resultado. Tente algo assim:</p>
+                            <div class="bg-gray-900 border border-gray-700 rounded-lg p-4 text-sm">
+                                <p class="font-mono text-gray-400">"Aja como um desenvolvedor front-end especialista e crie o código para um site de portfólio de página única para mim, um(a) estudante de psicologia. O site deve ser visualmente elegante e profissional, usando as cores azul, lilás e branco. Inclua as seguintes seções: Sobre Mim, Áreas de Interesse (ex: Neuropsicologia, Terapia Cognitivo-Comportamental), Projetos Acadêmicos e Contato. O site deve ser responsivo e se adaptar bem a celulares. Gere todo o código em um único arquivo HTML, usando Tailwind CSS para o estilo."</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="flex flex-col md:flex-row items-start gap-6">
+                        <div class="flex-shrink-0 flex flex-col items-center">
+                            <div class="bg-indigo-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">2</div>
+                            <div class="w-px h-16 bg-gray-600 mt-2"></div>
+                        </div>
+                        <div>
+                            <h3 class="font-montserrat font-bold text-2xl mb-2">Crie sua Conta e um "Repositório" no GitHub</h3>
+                            <p class="text-gray-300 mb-4">Acesse <a href="https://github.com/join" target="_blank" class="text-indigo-400 hover:underline">github.com/join</a> para criar uma conta gratuita. Depois, crie um "repositório" (uma pasta online para o projeto), nomeie-o e marque-o como <strong class="text-white">"Público"</strong>.</p>
+                        </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flex flex-col md:flex-row items-start gap-6">
+                        <div class="flex-shrink-0 flex flex-col items-center">
+                            <div class="bg-indigo-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">3</div>
+                            <div class="w-px h-16 bg-gray-600 mt-2"></div>
+                        </div>
+                        <div>
+                            <h3 class="font-montserrat font-bold text-2xl mb-2">Salve e Envie o Arquivo `index.html`</h3>
+                            <p class="text-gray-300 mb-4">Copie o código que a IA gerou e salve-o em um arquivo chamado <code class="bg-gray-700 p-1 rounded text-white text-xs">index.html</code> (no Bloco de Notas, salve como "Todos os arquivos"). Depois, envie este arquivo para o seu repositório no GitHub através da opção <strong class="text-white">"Adicionar arquivo" > "Enviar arquivos"</strong>.</p>
+                        </div>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="flex flex-col md:flex-row items-start gap-6">
+                         <div class="flex-shrink-0 flex flex-col items-center">
+                            <div class="bg-indigo-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">4</div>
+                            <div class="w-px h-16 bg-gray-600 mt-2"></div>
+                        </div>
+                        <div>
+                            <h3 class="font-montserrat font-bold text-2xl mb-2">Ative o "GitHub Pages" para Publicar o Site</h3>
+                            <p class="text-gray-300 mb-4">Esta é a etapa final, onde transformamos nosso arquivo em um site de verdade. Siga exatamente estas configurações:</p>
+                            <ul class="list-disc list-inside text-gray-400 space-y-3 mb-4">
+                                <li>Vá para a aba <strong class="text-white">"Configurações"</strong> (Settings) do seu repositório e, no menu lateral, clique em <strong class="text-white">"Páginas"</strong> (Pages).</li>
+                                <li>Na seção <strong class="text-white">"Fonte"</strong> (Source), verifique se a opção <strong class="text-white">"Implantar a partir de uma filial"</strong> (Deploy from a branch) está selecionada.</li>
+                                <li>Na subseção <strong class="text-white">"Filial"</strong> (Branch), você verá duas caixas de seleção. Configure-as exatamente assim:
+                                    <ul class="list-['-_'] list-inside ml-5 mt-2 space-y-2">
+                                        <li>Na primeira caixa, que define a filial, selecione a opção <strong class="text-white">`principais`</strong> (ou `main`). A outra opção será "nenhum". Escolher "principais" indica que o conteúdo do seu site está na fonte principal do seu projeto.</li>
+                                        <li>Na segunda caixa, que define a pasta, selecione a opção <strong class="text-white">`/(raiz)`</strong> (ou `/ (root)`). A outra opção será "/docs". Escolher "/(raiz)" diz ao sistema para procurar seu arquivo `index.html` na pasta principal, que é onde ele está.</li>
+                                    </ul>
+                                </li>
+                                <li>Após fazer essas duas seleções, clique no botão <strong class="text-white">"Salvar"</strong> (Save).</li>
+                            </ul>
+                            <div class="bg-gray-900 border border-gray-700 rounded-lg p-4 text-sm">
+                                <p class="font-mono text-gray-500">[Simulação: Configurações do GitHub Pages]</p>
+                                <p class="text-white">Fonte: <span class="bg-gray-700 p-1 rounded">Implantar a partir de uma filial</span></p>
+                                <p class="mt-2 text-white">Filial: <span class="bg-gray-700 p-1 rounded">principais</span> <span class="bg-gray-700 p-1 rounded">/ (raiz)</span> <button class="bg-blue-600 p-1 rounded">Salvar</button></p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Step 5 -->
+                     <div class="flex flex-col md:flex-row items-start gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="bg-green-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl">✓</div>
+                        </div>
+                        <div>
+                            <h3 class="font-montserrat font-bold text-2xl mb-2">Seu Site está no Ar!</h3>
+                            <p class="text-gray-300 mb-4">Após salvar, aguarde um ou dois minutos. A página irá recarregar e mostrar uma caixa de confirmação com o link do seu novo site. Parabéns!</p>
+                             <div class="bg-blue-900/50 border border-blue-500 rounded-lg p-4 text-sm">
+                                <p class="text-blue-200">Seu site está ativo em:</p>
+                                <code class="block bg-gray-800 p-2 rounded mt-2 text-white text-center">https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="bg-gray-900 text-white py-12 px-4">
+        <div class="container mx-auto text-center">
+            <h3 class="text-2xl font-montserrat font-bold mb-4">Dúvidas? Vamos Conversar!</h3>
+            <p class="text-gray-400 mb-8">Aponte sua câmera para o QR Code ou clique para entrar em contato.</p>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+                <div class="flex flex-col items-center">
+                    <span class="text-5xl mb-3">💬</span>
+                    <h4 class="font-montserrat font-semibold text-lg mb-2">Telegram</h4>
+                    <a href="https://t.me/boost/grupodeestudosdeneuropsicologia" target="_blank">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Ft.me%2Fboost%2Fgrupodeestudosdeneuropsicologia&bgcolor=111827&color=FFFFFF&qzone=1" alt="QR Code para Telegram" class="rounded-lg bg-white p-1">
+                    </a>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="text-5xl mb-3">📸</span>
+                    <h4 class="font-montserrat font-semibold text-lg mb-2">Instagram</h4>
+                    <a href="https://www.instagram.com/lianpunirv" target="_blank">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fwww.instagram.com%2Flianpunirv&bgcolor=111827&color=FFFFFF&qzone=1" alt="QR Code para Instagram" class="rounded-lg bg-white p-1">
+                    </a>
+                </div>
+                <div id="contact-email" class="flex flex-col items-center cursor-pointer">
+                    <span class="text-5xl mb-3">✉️</span>
+                    <h4 class="font-montserrat font-semibold text-lg mb-2">E-mail</h4>
+                    <div class="p-1 bg-white rounded-lg">
+                         <img src="https://api.qrserver.com/v1/create-qr-code/?size=142x142&data=grupodeestudosneuropsicologia%40gmail.com&bgcolor=111827&color=FFFFFF&qzone=1" alt="QR Code para E-mail">
+                    </div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <span class="text-5xl mb-3">▶️</span>
+                    <h4 class="font-montserrat font-semibold text-lg mb-2">YouTube</h4>
+                    <a href="https://www.youtube.com/@GrupoDeEstudosNeuroPsicologia" target="_blank">
+                         <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fwww.youtube.com%2F%40GrupoDeEstudosNeuroPsicologia&bgcolor=111827&color=FFFFFF&qzone=1" alt="QR Code para YouTube" class="rounded-lg bg-white p-1">
+                    </a>
+                </div>
+            </div>
+             <p class="text-gray-500 text-sm mt-12">&copy; 2025 Grupo de Estudos de Neuropsicologia. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <div id="modal" class="fixed inset-0 z-50 items-center justify-center hidden modal-backdrop">
+        <div id="modal-content" class="bg-white rounded-lg shadow-2xl w-11/12 md:max-w-2xl mx-auto max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center p-4 border-b">
+                <h3 id="modal-title" class="text-xl font-bold font-montserrat text-indigo-700"></h3>
+                <button id="modal-close" class="text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button>
+            </div>
+            <div id="modal-body" class="p-6 overflow-y-auto">
+            </div>
+            <div id="modal-footer" class="p-4 border-t bg-gray-50 text-right">
+                 <p id="modal-savings" class="text-sm font-bold text-green-600"></p>
+            </div>
+        </div>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const benefitsData = [
+            {
+                id: 'm365',
+                stage: 1,
+                icon: '🚀',
+                title: 'Microsoft 365 Completo',
+                description: 'Pacote Office completo para seus trabalhos acadêmicos.',
+                annualSavings: 359,
+                link: 'https://www.microsoft.com/pt-br/education/products/office',
+                steps: [
+                    'Acesse o Portal da Microsoft Educação.',
+                    'Insira seu e-mail da faculdade e clique em "Introdução".',
+                    'Confirme sua identidade pelo e-mail de verificação enviado.',
+                    'Missão Cumprida! Acesso online e download liberados.'
+                ],
+                motivation: 'Suas melhores ideias merecem as melhores ferramentas.'
+            },
+            {
+                id: 'copilot',
+                stage: 1,
+                icon: '🤖',
+                title: 'Microsoft Copilot (Pro)',
+                description: 'Sua IA para pesquisa com privacidade de dados garantida.',
+                annualSavings: 1320,
+                link: 'https://copilot.microsoft.com/',
+                steps: [
+                    'Acesse o site do Copilot.',
+                    'Clique em "Entrar" no canto superior direito e use sua conta da universidade.',
+                    'Verifique o selo verde "Protegido" para confirmar a privacidade dos seus dados.',
+                    'Comece a usar para resumir artigos, gerar ideias e mais.'
+                ],
+                motivation: 'Transforme horas de pesquisa em minutos de insights.'
+            },
+             {
+                id: 'gemini',
+                stage: 1,
+                icon: '✨',
+                title: 'Google Gemini (Pro)',
+                description: 'Sua IA para brainstorming e organização de estudos.',
+                annualSavings: 1320,
+                link: 'https://gemini.google.com/',
+                steps: [
+                    'Acesse o site do Gemini.',
+                    'Clique em "Entrar" e use sua conta acadêmica do Google.',
+                     'Verifique a indicação de conta educacional para garantir a confidencialidade.',
+                    'Use para planejar seu TCC, criar roteiros de estudo e explorar teorias.'
+                ],
+                motivation: 'Sua ética profissional começa com a proteção de dados.'
+            },
+            {
+                id: 'spotify',
+                stage: 1,
+                icon: '🎧',
+                title: 'Spotify Premium Student',
+                description: 'Música e podcasts sem anúncios por um preço especial.',
+                annualSavings: 120,
+                link: 'https://www.spotify.com/br/student/',
+                steps: [
+                    'Acesse a página do Spotify para estudantes.',
+                    'Siga os passos e envie seu comprovante de matrícula para verificação.',
+                    'Curta suas playlists de foco sem interrupções.'
+                ],
+                motivation: 'Aumente o volume dos seus sonhos e silencie as distrações.'
+            },
+            {
+                id: 'id',
+                stage: 1,
+                icon: '💳',
+                title: 'Carteira de Estudante',
+                description: 'Seu direito a 50% de desconto em cinemas, shows e eventos.',
+                annualSavings: 1000,
+                link: 'https://www.documentodoestudante.com.br/',
+                steps: [
+                    'Acesse um site emissor oficial.',
+                    'Preencha seus dados e envie os documentos solicitados (foto, ID, comprovante de matrícula).',
+                    'Pague a taxa de emissão.',
+                    'Receba sua carteirinha (física e digital) e aproveite a cultura!'
+                ],
+                motivation: 'Aprender vai além dos livros. Viva a cultura.'
+            },
+             {
+                id: 'notion',
+                stage: 2,
+                icon: '🧠',
+                title: 'Notion com Plano Plus',
+                description: 'Organize TUDO: anotações, TCC e até sua vida pessoal.',
+                annualSavings: 518,
+                link: 'https://www.notion.so',
+                steps: [
+                    'Crie uma conta gratuita no Notion com um e-mail pessoal.',
+                    'Vá em "Settings" e altere seu e-mail de login para o seu e-mail acadêmico.',
+                    'O sistema reconhecerá o domínio e fará o upgrade automático para o Plano Plus!'
+                ],
+                motivation: 'A organização é a chave para transformar conhecimento em sabedoria.'
+            },
+            {
+                id: 'github',
+                stage: 2,
+                icon: '⭐',
+                title: 'GitHub Student Pack',
+                description: 'Desbloqueia dezenas de benefícios, incluindo Canva Pro.',
+                annualSavings: 1737,
+                link: 'https://education.github.com/pack',
+                steps: [
+                    'Acesse o portal GitHub Education.',
+                    'Verifique seu status de estudante com o e-mail acadêmico.',
+                    'Aguarde a aprovação para explorar e ativar dezenas de ofertas exclusivas.'
+                ],
+                motivation: 'Este é o maior tesouro! Um pacote de boas-vindas para estudantes de TODAS as áreas.'
+            }
+        ];
+
+        const grid1 = document.getElementById('benefits-grid-1');
+        const grid2 = document.getElementById('benefits-grid-2');
+        
+        benefitsData.filter(b => b.stage === 1).forEach(benefit => grid1.appendChild(createBenefitCard(benefit)));
+        benefitsData.filter(b => b.stage === 2).forEach(benefit => grid2.appendChild(createBenefitCard(benefit)));
+
+        function createBenefitCard(benefit) {
+            const card = document.createElement('div');
+            card.className = 'benefit-card bg-white rounded-xl shadow-lg p-6 flex flex-col items-center text-center cursor-pointer';
+            card.innerHTML = `
+                <div class="text-5xl mb-4">${benefit.icon}</div>
+                <h3 class="font-montserrat font-bold text-xl mb-2">${benefit.title}</h3>
+                <p class="text-gray-600 text-sm">${benefit.description}</p>
+            `;
+            card.addEventListener('click', () => openModal(benefit));
+            return card;
+        }
+        
+        const modal = document.getElementById('modal');
+        const modalClose = document.getElementById('modal-close');
+
+        const openModal = (benefit) => {
+            document.getElementById('modal-footer').innerHTML = `<p id="modal-savings" class="text-sm font-bold text-green-600"></p>`;
+            document.getElementById('modal-title').innerText = `${benefit.icon} ${benefit.title}`;
+            const modalBody = document.getElementById('modal-body');
+            const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(benefit.link)}`;
+            
+            modalBody.innerHTML = `
+                <h4 class="font-montserrat font-semibold text-lg mb-4 text-gray-800">${benefit.description}</h4>
+                <p class="text-gray-600 italic mb-6">"${benefit.motivation}"</p>
+                <div class="bg-gray-100 p-4 rounded-lg text-center mb-6">
+                    <h5 class="font-montserrat font-bold text-md mb-3">Acesse Agora!</h5>
+                    <p class="text-xs text-gray-500 mb-3">Escaneie o QR Code ou clique no link.</p>
+                    <a href="${benefit.link}" target="_blank" class="block">
+                        <img src="${qrCodeUrl}" alt="QR Code para ${benefit.title}" class="mx-auto rounded-md shadow-md">
+                    </a>
+                    <a href="${benefit.link}" target="_blank" class="text-indigo-600 font-semibold hover:underline text-sm mt-3 inline-block">${benefit.link.replace('https://www.','').replace('https://','')}</a>
+                </div>
+                <h5 class="font-montserrat font-bold text-md mb-3">Como Ativar:</h5>
+                <ol class="list-decimal list-inside space-y-3 text-gray-700">
+                    ${benefit.steps.map(step => `<li>${step}</li>`).join('')}
+                </ol>
+            `;
+            const savingsText = benefit.annualSavings > 0 ? `💰 Valor de Mercado Anual: R$ ${benefit.annualSavings}!` : '💸 Potencial de economia ilimitado!';
+            document.getElementById('modal-savings').innerText = savingsText;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        const closeModal = () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        document.getElementById('contact-email').addEventListener('click', () => {
+            const emailAddress = 'grupodeestudosneuropsicologia@gmail.com';
+            document.getElementById('modal-title').innerText = '✉️ Contato por E-mail';
+            const modalBody = document.getElementById('modal-body');
+            
+            modalBody.innerHTML = `
+                <p class="text-gray-600 mb-4 text-center">Para nos enviar uma mensagem, clique no botão abaixo para copiar nosso endereço de e-mail.</p>
+                <div class="bg-gray-100 p-4 rounded-lg flex items-center justify-between">
+                    <span class="text-indigo-700 font-mono text-sm break-all">${emailAddress}</span>
+                    <button id="copy-email-btn" class="bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-indigo-700 transition text-sm ml-4 flex-shrink-0">Copiar</button>
+                </div>
+            `;
+
+            document.getElementById('modal-footer').innerHTML = '';
+
+            document.getElementById('copy-email-btn').addEventListener('click', (e) => {
+                const button = e.target;
+                const textArea = document.createElement("textarea");
+                textArea.value = emailAddress;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    button.innerText = 'Copiado!';
+                    button.classList.remove('bg-indigo-600');
+                    button.classList.add('bg-green-600');
+                    setTimeout(() => {
+                        button.innerText = 'Copiar';
+                        button.classList.remove('bg-green-600');
+                        button.classList.add('bg-indigo-600');
+                    }, 2000);
+                } catch (err) {
+                    console.error('Falha ao copiar e-mail', err);
+                }
+                document.body.removeChild(textArea);
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === "Escape") closeModal(); });
+        
+        const immediateSavingsData = benefitsData.filter(b => b.stage === 1 && b.annualSavings > 0);
+        const futureSavingsData = benefitsData.filter(b => b.stage === 2 && b.annualSavings > 0);
+
+        const immediateTotal = immediateSavingsData.reduce((sum, b) => sum + b.annualSavings, 0);
+        const futureTotal = futureSavingsData.reduce((sum, b) => sum + b.annualSavings, 0);
+
+        const savingsListImmediate = document.querySelector('#savings-list-immediate ul');
+        immediateSavingsData.forEach(b => {
+            const li = document.createElement('li');
+            li.innerHTML = `<span>${b.icon} ${b.title}:</span> <span class="font-bold">R$ ${b.annualSavings.toLocaleString('pt-BR')}/ano</span>`;
+            li.className = 'flex justify-between items-center text-sm';
+            savingsListImmediate.appendChild(li);
+        });
+
+        const savingsListFuture = document.querySelector('#savings-list-future ul');
+        futureSavingsData.forEach(b => {
+            const li = document.createElement('li');
+            li.innerHTML = `<span>${b.icon} ${b.title}:</span> <span class="font-bold">R$ ${b.annualSavings.toLocaleString('pt-BR')}/ano</span>`;
+            li.className = 'flex justify-between items-center text-sm';
+            savingsListFuture.appendChild(li);
+        });
+
+        const ctx = document.getElementById('savingsChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Uso Imediato', 'Potencial Futuro'],
+                datasets: [{
+                    label: 'Economia Anual Estimada (R$)',
+                    data: [immediateTotal, futureTotal],
+                    backgroundColor: [
+                        'rgba(79, 70, 229, 0.8)',
+                        'rgba(167, 139, 250, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(79, 70, 229, 1)',
+                        'rgba(167, 139, 250, 1)'
+                    ],
+                    borderWidth: 1,
+                    borderRadius: 5,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        ticks: {
+                            callback: function(value) {
+                                return 'R$ ' + value.toLocaleString('pt-BR');
+                            }
+                        }
+                    },
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                label += new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(context.raw);
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
+
